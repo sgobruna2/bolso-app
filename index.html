@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BOLSO">
@@ -17,7 +17,7 @@
 :root{--bg:#F5F4EF;--card:#fff;--muted:#EFEFED;--ink:#0E0E0E;--sub:#6B6B68;--pink:#EF6FA8;--d:Anton,Impact,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--card:#1F1F1D;--muted:#2E2E2B;--ink:#F5F4EF;--sub:#A5A59F;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#141413;--card:#1F1F1D;--muted:#2E2E2B;--ink:#F5F4EF;--sub:#A5A59F;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:500 15px Figtree,sans-serif}
 main{max-width:430px;margin:auto;padding:20px 18px 110px}
 h1,h2,.big{font-family:var(--d);font-weight:400;text-transform:uppercase}
@@ -97,6 +97,7 @@ document.addEventListener('change',e=>{
   if(k==='total')S.limit=v;else S.cats[k]=v;
   save();
 });
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 render();
 </script>
 </body>
